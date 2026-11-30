@@ -165,3 +165,53 @@ def greedy_sink_peeling(X, lam):
     order = list(reversed(reverse_order))
 
     return order, total_score
+
+def adjacent_swap_search(X, initial_order, lam, tol=1e-8):
+    X = np.asarray(X, dtype=float)
+    d = X.shape[1]
+    order = list(initial_order)
+
+    if len(order) != d or set(order) != set(range(d)):
+        raise ValueError(
+            "initial_order must contain every node exactly once."
+        )
+
+    if tol < 0:
+        raise ValueError("tol must be nonnegative.")
+
+    local_scores = {}
+
+    for position, j in enumerate(order):
+        S = order[:position]
+        score, _ = local_score(X, j, S, lam)
+        local_scores[j] = score
+
+    while True:
+        improved = False
+
+        for position in range(d - 1):
+            a = order[position]
+            b = order[position + 1]
+
+            P = order[:position]
+
+            new_b, _ = local_score(X, b, P, lam)
+            new_a, _ = local_score(X, a, P + [b], lam)
+
+            old_pair_score = local_scores[a] + local_scores[b]
+            new_pair_score = new_a + new_b
+
+            if new_pair_score < old_pair_score - tol:
+                order[position], order[position + 1] = b, a
+
+                local_scores[a] = new_a
+                local_scores[b] = new_b
+
+                improved = True
+
+        if not improved:
+            break
+
+    total_score = float(sum(local_scores.values()))
+
+    return order, total_score
