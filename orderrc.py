@@ -1,6 +1,6 @@
 import numpy as np
 from scipy.optimize import linprog
-from itertools import combinations
+from itertools import combinations   #For generate every subset of particular size
 
 
 def local_score(X, j, S, lam):
@@ -13,7 +13,7 @@ def local_score(X, j, S, lam):
     y = X[:, j]
     D = X[:, S]
 
-    if q == 0:
+    if q == 0:   #A node with no predecessors
         return float(np.abs(y).sum()), np.empty(0)
 
     c = np.concatenate([
@@ -73,7 +73,7 @@ def local_score(X, j, S, lam):
     return score, coefficients
 
 
-def order_score(X, order, lam):
+def order_score(X, order, lam):   #Evaluates one supplied order
     total_score = 0.0
 
     for position, j in enumerate(order):
@@ -89,12 +89,12 @@ def exact_order_search(X, lam):
     d = X.shape[1]
     nodes = range(d)
 
-    OPT = {frozenset(): 0.0}
+    OPT = {frozenset(): 0.0} 
     last = {}
 
-    for size in range(1, d + 1):
+    for size in range(1, d + 1):  #Iterate over subset sizes
         for subset in combinations(nodes, size):
-            S = frozenset(subset)
+            S = frozenset(subset)   #Elements cannot be changed after creation
 
             OPT[S] = float("inf")
 
@@ -102,7 +102,7 @@ def exact_order_search(X, lam):
                 previous = S - {j}
 
                 local, _ = local_score(X, j, previous, lam)
-                candidate = OPT[previous] + local
+                candidate = OPT[previous] + local    #Implements recurrence
 
                 if candidate < OPT[S]:
                     OPT[S] = candidate
@@ -111,7 +111,7 @@ def exact_order_search(X, lam):
     S = frozenset(nodes)
     reverse_order = []
 
-    while S:
+    while S:   #Until the set becomes empty
         j = last[S]
         reverse_order.append(j)
         S = S - {j}
@@ -122,7 +122,7 @@ def exact_order_search(X, lam):
     return order, best_score
 
 
-def fit_order(X, order, lam):
+def fit_order(X, order, lam):   #Reconstruct the weighted adjacency matrix for the selected order
     X = np.asarray(X, dtype=float)
     d = X.shape[1]
 
@@ -141,7 +141,7 @@ def greedy_sink_peeling(X, lam):
     X = np.asarray(X, dtype=float)
     d = X.shape[1]
 
-    S = set(range(d))
+    S = set(range(d))   #Start with all nodes
     reverse_order = []
     total_score = 0.0
 
@@ -149,27 +149,27 @@ def greedy_sink_peeling(X, lam):
         best_node = None
         best_local = float("inf")
 
-        for j in sorted(S):
+        for j in sorted(S):  #Evaluate every candidate
             predecessors = S - {j}
 
             score, _ = local_score(X, j, predecessors, lam)
 
-            if score < best_local:
+            if score < best_local:  #Select the smallest score
                 best_local = score
                 best_node = j
 
         reverse_order.append(best_node)
         total_score += best_local
-        S.remove(best_node)
+        S.remove(best_node)   #Record and remove selected node
 
-    order = list(reversed(reverse_order))
+    order = list(reversed(reverse_order))  #Reverse the sequence
 
     return order, total_score
 
 def adjacent_swap_search(X, initial_order, lam, tol=1e-8):
     X = np.asarray(X, dtype=float)
     d = X.shape[1]
-    order = list(initial_order)
+    order = list(initial_order)   #Creates a seperate list, does not modify the original one
 
     if len(order) != d or set(order) != set(range(d)):
         raise ValueError(
@@ -179,7 +179,7 @@ def adjacent_swap_search(X, initial_order, lam, tol=1e-8):
     if tol < 0:
         raise ValueError("tol must be nonnegative.")
 
-    local_scores = {}
+    local_scores = {}  #Storing the current local scores
 
     for position, j in enumerate(order):
         S = order[:position]
@@ -191,7 +191,8 @@ def adjacent_swap_search(X, initial_order, lam, tol=1e-8):
 
         for position in range(d - 1):
             a = order[position]
-            b = order[position + 1]
+            b = order[position + 1]   
+            #Selecting the pair
 
             P = order[:position]
 
@@ -201,11 +202,11 @@ def adjacent_swap_search(X, initial_order, lam, tol=1e-8):
             old_pair_score = local_scores[a] + local_scores[b]
             new_pair_score = new_a + new_b
 
-            if new_pair_score < old_pair_score - tol:
-                order[position], order[position + 1] = b, a
+            if new_pair_score < old_pair_score - tol:   #Accept the swap only if it improves the score
+                order[position], order[position + 1] = b, a   #Exchanges two nodes
 
                 local_scores[a] = new_a
-                local_scores[b] = new_b
+                local_scores[b] = new_b   #Update stored scores
 
                 improved = True
 
