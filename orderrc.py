@@ -216,3 +216,294 @@ def adjacent_swap_search(X, initial_order, lam, tol=1e-8):
     total_score = float(sum(local_scores.values()))
 
     return order, total_score
+
+if __name__ == "__main__":
+
+    # --------------------------------------------------
+    # Create a known four-node DAG
+    # B_true[i, j] is the weight of edge i -> j.
+    # --------------------------------------------------
+    d = 4
+
+    B_true = np.zeros((d, d))
+
+    B_true[2, 0] = 0.5
+    B_true[0, 3] = -0.4
+    B_true[2, 3] = 0.2
+    B_true[3, 1] = 0.3
+
+    true_order = [2, 0, 3, 1]
+
+    # One active root cause per observation.
+    C = np.vstack([
+        np.eye(d),
+        -np.eye(d)
+    ])
+
+    # Solve X @ (I - B_true) = C.
+    X = np.linalg.solve(
+        (np.eye(d) - B_true).T,
+        C.T
+    ).T
+
+    lam = 0.0
+
+    assert np.allclose(
+        X - X @ B_true,
+        C,
+        atol=1e-7
+    )
+
+    # --------------------------------------------------
+    # Test 1: Local score with nonempty predecessors
+    # --------------------------------------------------
+    # x3 = -0.4*x0 + 0.2*x2 + c3
+    #
+    # local_score sorts S internally:
+    # sorted([2, 0]) = [0, 2]
+    # Therefore coefficients must be [-0.4, 0.2].
+    score, coefficients = local_score(
+        X,
+        j=3,
+        S=[2, 0],
+        lam=lam
+    )
+
+    print("TEST 1 — Local score")
+    print("Coefficients:", coefficients)
+    print("Local score:", score)
+
+    assert np.allclose(
+        coefficients,
+        [-0.4, 0.2],
+        atol=1e-7
+    )
+
+    assert np.isclose(score, 2.0, atol=1e-7)
+
+    print("PASSED")
+
+    # --------------------------------------------------
+    # Test 2: Score of the true order
+    # --------------------------------------------------
+    true_score = order_score(X, true_order, lam)
+
+    print("\nTEST 2 — True-order score")
+    print("Order:", true_order)
+    print("Score:", true_score)
+
+    assert np.isclose(true_score, 8.0, atol=1e-7)
+
+    print("PASSED")
+
+    # --------------------------------------------------
+    # Test 3: Exact DP versus all 24 possible orders
+    # --------------------------------------------------
+    from itertools import permutations
+
+    exact_order, exact_score = exact_order_search(X, lam)
+
+    brute_order = None
+    brute_score = float("inf")
+
+    for candidate_order in permutations(range(d)):
+        candidate_score = order_score(
+            X,
+            candidate_order,
+            lam
+        )
+
+        if candidate_score < brute_score:
+            brute_score = candidate_score
+            brute_order = list(candidate_order)
+
+    print("\nTEST 3 — Exact search")
+    print("Exact order:", exact_order)
+    print("Exact score:", exact_score)
+    print("Exhaustive-search order:", brute_order)
+    print("Exhaustive-search score:", brute_score)
+
+    assert sorted(exact_order) == list(range(d))
+
+    assert np.isclose(
+        exact_score,
+        brute_score,
+        atol=1e-7
+    )
+
+    assert np.isclose(exact_score, 8.0, atol=1e-7)
+
+    # Check that the returned order achieves the reported score.
+    assert np.isclose(
+        order_score(X, exact_order, lam),
+        exact_score,
+        atol=1e-7
+    )
+
+    print("PASSED")
+
+    # --------------------------------------------------
+    # Test 4: Reconstruct the matrix for the selected order
+    # --------------------------------------------------
+    B_est = fit_order(X, exact_order, lam)
+
+    direct_score = (
+        np.abs(X - X @ B_est).sum()
+        + lam * np.abs(B_est).sum()
+    )
+
+    # Reorder both axes: allowed edges must be above the diagonal.
+    B_ordered = B_est[np.ix_(exact_order, exact_order)]
+
+    print("\nTEST 4 — Matrix reconstruction")
+    print("Estimated weighted adjacency:")
+    print(B_est)
+    print("Direct matrix objective:", direct_score)
+
+    assert np.allclose(
+        np.tril(B_ordered),
+        0.0,
+        atol=1e-7
+    )
+
+    assert np.isclose(
+        direct_score,
+        exact_score,
+        atol=1e-7
+    )
+
+    print("PASSED")
+
+    print("\nAll tests passed.")
+
+    # --------------------------------------------------
+    # Test 5: Greedy sink peeling
+    # --------------------------------------------------
+    greedy_order, greedy_score = greedy_sink_peeling(X, lam)
+
+    recalculated_score = order_score(X, greedy_order, lam)
+
+    print("\nTEST 5 — Greedy sink peeling")
+    print("Greedy order:", greedy_order)
+    print("Greedy score:", greedy_score)
+    print("Recalculated score:", recalculated_score)
+    print("Exact score:", exact_score)
+
+    # Every node must appear exactly once.
+    assert sorted(greedy_order) == list(range(d))
+
+    # The reported score must match the returned order.
+    assert np.isclose(
+        greedy_score,
+        recalculated_score,
+        atol=1e-7
+    )
+
+    # A heuristic cannot beat the global minimum.
+    assert greedy_score >= exact_score - 1e-7
+
+    # Check the fitted matrix and its objective.
+    B_greedy = fit_order(X, greedy_order, lam)
+
+    greedy_matrix_score = (
+        np.abs(X - X @ B_greedy).sum()
+        + lam * np.abs(B_greedy).sum()
+    )
+
+    assert np.isclose(
+        greedy_matrix_score,
+        greedy_score,
+        atol=1e-7
+    )
+
+    assert np.allclose(
+        np.tril(B_greedy[np.ix_(greedy_order, greedy_order)]),
+        0.0,
+        atol=1e-7
+    )
+
+    print("PASSED")
+
+    # --------------------------------------------------
+    # Test 6: Adjacent swaps from different starting orders
+    # --------------------------------------------------
+    tol = 1e-8
+
+    starting_orders = [
+        ("Greedy start", list(greedy_order)),
+        ("Node-index order", [0, 1, 2, 3]),
+        ("Reversed true order", list(reversed(true_order)))
+    ]
+
+    for name, initial_order in starting_orders:
+        original_order = initial_order.copy()
+        initial_score = order_score(X, initial_order, lam)
+
+        swap_order, swap_score = adjacent_swap_search(
+            X,
+            initial_order,
+            lam,
+            tol=tol
+        )
+
+        print(f"\nTEST 6 — Adjacent swaps: {name}")
+        print("Initial order:", initial_order)
+        print("Initial score:", initial_score)
+        print("Final order:", swap_order)
+        print("Final score:", swap_score)
+
+        assert sorted(swap_order) == list(range(d))
+
+        # The input list must not have been modified.
+        assert initial_order == original_order
+
+        # Search must not increase the score.
+        assert swap_score <= initial_score + 1e-7
+
+        assert swap_score >= exact_score - 1e-7
+
+        # Check the reported score independently.
+        checked_score = order_score(X, swap_order, lam)
+
+        assert np.isclose(
+            swap_score,
+            checked_score,
+            atol=1e-7
+        )
+
+        # Independently evaluate every final adjacent neighbor.
+        for position in range(d - 1):
+            neighbor = swap_order.copy()
+
+            neighbor[position], neighbor[position + 1] = (
+                neighbor[position + 1],
+                neighbor[position]
+            )
+
+            neighbor_score = order_score(X, neighbor, lam)
+
+            assert neighbor_score >= checked_score - tol - 1e-7
+
+        # Check adjacency reconstruction.
+        B_swap = fit_order(X, swap_order, lam)
+
+        swap_matrix_score = (
+            np.abs(X - X @ B_swap).sum()
+            + lam * np.abs(B_swap).sum()
+        )
+
+        assert np.isclose(
+            swap_matrix_score,
+            swap_score,
+            atol=1e-7
+        )
+
+        assert np.allclose(
+            np.tril(B_swap[np.ix_(swap_order, swap_order)]),
+            0.0,
+            atol=1e-7
+        )
+
+        print("PASSED")
+
+    print("\nAll greedy and adjacent-swap tests passed.")
