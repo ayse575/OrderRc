@@ -10,7 +10,7 @@ from experiments.evaluation import metrics
 from orderrc_core.orderrc import exact_order_search,greedy_sink_peeling,adjacent_swap_search,fit_order
 
 ROOT=Path(__file__).resolve().parents[1]
-METHODS=('Exact DP','Greedy','Greedy + Swap')
+METHODS=('Exact DP','Greedy','Multi-Start Swap')
 FIELDS='edges shd tpr fdr B_error C_error shock_tpr shock_fpr'.split()
 OMEGAS=(.05,.09,.10,.12,.15,.18,.20,.25,.30)
 NOISE=(0.,.01,.025,.05,.075,.1)
@@ -28,7 +28,7 @@ def trial(task):
     d,seed,std,saved=task
     X,C,B=dataset(d,seed,dict(n=150,k=1,p=.1,std=std))
     searches=(lambda:exact_order_search(X,0.),lambda:greedy_sink_peeling(X,0.),
-              lambda:adjacent_swap_search(X,greedy_sink_peeling(X,0.)[0],0.))
+              lambda:adjacent_swap_search(X,greedy_sink_peeling(X,0.)[0],0., seed=seed))
     rows=[]
     losses=[]
     for method,search in zip(METHODS,searches):
@@ -68,11 +68,11 @@ def run(sizes=(8,10,12),noise=NOISE,start=0,repeats=5,workers=3,folder=None,seed
         raise ValueError('Run 20 separately with --sizes 20.')
     only20=set(sizes)=={20}
     if folder is None:
-        folder='results/experiment3_20' if only20 else 'results/experiment3'
+        folder='results/multistart/experiment3_20' if only20 else 'results/multistart/experiment3'
     if seeds is None:
         seeds=range(start,start+repeats)
     seeds=sorted(set(seeds))
-    if only20 and (ROOT/folder).resolve() in [(ROOT/'results'/s).resolve() for s in ['experiment3','experiment3_exact20','experiment3_pilot']]:
+    if only20 and (ROOT/folder).resolve() in [(ROOT/'results'/'multistart'/s).resolve() for s in ['experiment3','experiment3_exact20','experiment3_pilot']]:
         raise ValueError('Use the default separate heuristic results folder.')
 
     out=ROOT/folder
@@ -80,7 +80,7 @@ def run(sizes=(8,10,12),noise=NOISE,start=0,repeats=5,workers=3,folder=None,seed
     cache=out/'checkpoints'
     cache.mkdir(exist_ok=True)
     saved={}
-    source=ROOT/'results/experiment1/runs.csv'
+    source=ROOT/'results/multistart/experiment1/runs.csv'
     if source.exists():
         with source.open(encoding='utf-8-sig') as f:
             for r in csv.DictReader(f):
@@ -125,7 +125,7 @@ def run(sizes=(8,10,12),noise=NOISE,start=0,repeats=5,workers=3,folder=None,seed
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--sizes',nargs='+',type=int,choices=[*range(3,13),20],default=(8,10,12),help="Use --sizes 20 separately for Greedy and Greedy + Swap.")
+    parser.add_argument('--sizes',nargs='+',type=int,choices=[*range(3,13),20],default=(8,10,12),help="Use --sizes 20 separately for Greedy and Multi-Start Swap.")
     parser.add_argument('--noise',nargs='+',type=float,default=NOISE)
     parser.add_argument('--start',type=int,default=0)
     parser.add_argument('--repeats',type=int,default=5)

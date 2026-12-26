@@ -59,37 +59,12 @@ def solve(X, folder, check=False):
                 S=[i for k,i in enumerate(nodes) if mask & (1<<k)]
                 assert np.isclose(local_score(X,j,S,0.)[0],value,atol=1e-7,rtol=1e-9)
         tables.append(table)
-    masks=np.arange(1<<d,dtype=np.int32)
-    sizes=np.zeros(len(masks),dtype=np.int32)
-    for j in range(d):
-        sizes+=(masks>>j)&1
-    dp=np.full(len(masks),np.inf)
-    dp[0]=0.
-    last=np.full(len(masks),-1,dtype=np.int8)
-    for size in range(1,d+1):
-        layer=masks[sizes==size]
-        for j in range(d):
-            bit=1<<j
-            cur=layer[(layer&bit)!=0]
-            prev=cur^bit
-            # Remove the target bit to index its compact table.
-            idx=(prev&(bit-1)) | ((prev>>(j+1))<<j)
-            cost=dp[prev]+tables[j][idx]
-            better=cost<dp[cur]
-            dp[cur[better]]=cost[better]
-            last[cur[better]]=j
-    order=[]
-    mask=len(dp)-1
-    while mask:
-        j=int(last[mask])
-        if j<0: raise RuntimeError('Invalid DP state')
-        order.append(j)
-        mask^=1<<j
+    order,cost = subset_dp(tables)
     seconds=0.
     for j in range(d):
         with np.load(folder/f'node_{j}.npz') as entry:
             seconds+=float(entry['seconds'])
-    return order[::-1],float(dp[-1]),total,seconds
+    return order,cost,total,seconds
 
 
 def run(n=150,seed=0,d=20,check=False):
@@ -122,6 +97,80 @@ def run(n=150,seed=0,d=20,check=False):
     print(result)
     return report
 
+def subset_dp(tables):
+    d=len(tables)
+    masks=np.arange(1<<d,dtype=np.int32)
+    sizes=np.zeros(len(masks),dtype=np.int32)
+    for j in range(d):
+        sizes+=(masks>>j)&1
+    dp=np.full(len(masks),np.inf)
+    dp[0]=0.
+    last=np.full(len(masks),-1,dtype=np.int8)
+    for size in range(1,d+1):
+        layer=masks[sizes==size]
+        for j in range(d):
+            bit=1<<j
+            cur=layer[(layer&bit)!=0]
+            prev=cur^bit
+            # Remove the target bit to index its compact table.
+            idx=(prev&(bit-1)) | ((prev>>(j+1))<<j)
+            cost=dp[prev]+tables[j][idx]
+            better=cost<dp[cur]
+            dp[cur[better]]=cost[better]
+            last[cur[better]]=j
+    order=[]
+    mask=len(dp)-1
+    while mask:
+        j=int(last[mask])
+        if j<0: raise RuntimeError('Invalid DP state')
+        order.append(j)
+        mask^=1<<j
+    return order[::-1],float(dp[-1])
+
+
+def solve_lazy(X):
+    """Exact20 subset DP with lower bounds for unresolved predecessor sets.
+
+    For each candidate set T, solve first on its superset U. Its score
+    lower-bounds T. If T contains the optimal support, equality holds.
+    Otherwise exclude a missing active predictor and tighten the bound
+    for all subsets of that reduced U. Stop only when an optimal DP
+    path attains its lower bound at every node.
+    """
+    d=X.shape[1]
+    full=(1<<(d-1))-1
+    tables=[np.zeros(1<<(d-1)) for _ in range(d)]
+    cache=[{} for _ in range(d)]
+    nodes=[[k for k in range(d) if k!=j] for j in range(d)]
+    def solve_set(j,U):
+        if U not in cache[j]:
+            bits=[i for i in range(d-1) if U & (1<<i)]
+            score,beta=local_score(X,j,[nodes[j][i] for i in bits],0.)
+            active=sorted(((abs(w),1<<i) for w,i in zip(beta,bits) if w!=0),reverse=True)
+            cache[j][U]=(score,active)
+            view=tables[j].reshape((2,)*(d-1))[tuple(slice(None) if U&(1<<i) else slice(0,1)
+                                                     for i in reversed(range(d-1)))]
+            np.maximum(view,score,out=view)
+        return cache[j][U]
+    for j in range(d):
+        solve_set(j,full)
+    while True:
+        order,bound=subset_dp(tables)
+        prefix=set()
+        for j in order:
+            T=sum(1<<i for i,k in enumerate(nodes[j]) if k in prefix)
+            prefix.add(j)
+            U=full
+            while True:
+                score,active=solve_set(j,U)
+                missing=next((bit for _,bit in active if not T&bit),0)
+                if not missing:break
+                U ^= missing
+        cost=sum(tables[j][sum(1<<i for i,k in enumerate(nodes[j]) if k in order[:pos])]
+                 for pos,j in enumerate(order))
+        if cost<=bound+1e-8:
+            return order,float(cost)
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--n',type=int,default=150)
@@ -129,4 +178,5 @@ if __name__=='__main__':
     parser.add_argument('--d',type=int,default=20)
     parser.add_argument('--check',action='store_true')
     run(**vars(parser.parse_args()))
+
 

@@ -166,7 +166,7 @@ def greedy_sink_peeling(X, lam):
 
     return order, total_score
 
-def adjacent_swap_search(X, initial_order, lam, tol=1e-8):
+def _swap_descent(X, initial_order, tol, score_fn):
     X = np.asarray(X, dtype=float)
     d = X.shape[1]
     order = list(initial_order)   #Creates a seperate list, does not modify the original one
@@ -183,7 +183,7 @@ def adjacent_swap_search(X, initial_order, lam, tol=1e-8):
 
     for position, j in enumerate(order):
         S = order[:position]
-        score, _ = local_score(X, j, S, lam)
+        score = score_fn(j, S)
         local_scores[j] = score
 
     while True:
@@ -196,8 +196,8 @@ def adjacent_swap_search(X, initial_order, lam, tol=1e-8):
 
             P = order[:position]
 
-            new_b, _ = local_score(X, b, P, lam)
-            new_a, _ = local_score(X, a, P + [b], lam)
+            new_b = score_fn(b, P)
+            new_a = score_fn(a, P + [b])
 
             old_pair_score = local_scores[a] + local_scores[b]
             new_pair_score = new_a + new_b
@@ -216,6 +216,44 @@ def adjacent_swap_search(X, initial_order, lam, tol=1e-8):
     total_score = float(sum(local_scores.values()))
 
     return order, total_score
+def swap_budget(d):
+    return 100 if d >= 20 else 50
+
+
+def adjacent_swap_search(X, initial_order=None, lam=0., tol=1e-8, *, seed=0, starts=None):
+    """Keep the lowest original objective across distinct starts, first order included."""
+    from math import factorial
+    X = np.asarray(X, dtype=float)
+    d = X.shape[1]
+    count = swap_budget(d) if starts is None else starts
+    if not isinstance(count, (int, np.integer)) or not 1 <= count <= 100:
+        raise ValueError("starts must be an integer from 1 to 100")
+    count = min(count, factorial(d))
+    if initial_order is None:
+        initial_order = greedy_sink_peeling(X, lam)[0]
+    orders = [tuple(initial_order)]
+    if sorted(orders[0]) != list(range(d)):
+        raise ValueError("Expected a permutation of node indices")
+    rng = np.random.default_rng([42, d, seed])
+    seen = set(orders)
+    while len(orders) < count:
+        candidate = tuple(rng.permutation(d).tolist())
+        if candidate not in seen:
+            orders.append(candidate)
+            seen.add(candidate)
+
+    # Cache scalar scores only within this dataset and regularization setting.
+    cache = {}
+    def score_fn(j, parents):
+        key = (j, tuple(sorted(parents)))
+        if key not in cache:
+            cache[key] = local_score(X, j, key[1], lam)[0]
+        return cache[key]
+
+    return min((_swap_descent(X, order, tol, score_fn) for order in orders),
+               key=lambda result: result[1])
+
+
 if __name__ == "__main__":
 
     # --------------------------------------------------

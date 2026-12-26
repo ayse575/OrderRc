@@ -10,25 +10,26 @@ from scipy.stats import binomtest
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from experiments.exact20 import solve_lazy
 from experiments.data_generation import dataset
 from experiments.evaluation import metrics
 from experiments.runner import evaluate_search
 from orderrc_core.orderrc import exact_order_search, greedy_sink_peeling, adjacent_swap_search
 
 ROOT = Path(__file__).resolve().parents[1]
-SIZES = (6, 8, 10)
+SIZES = (8, 10, 12)
 SAMPLES = (20, 30, 50, 75, 100, 125, 150, 200, 300, 500)
 FIELDS = 'edges shd tpr fdr B_error C_error shock_tpr shock_fpr'.split()
-METHODS = ('Exact DP', 'Greedy', 'Greedy + Swap')
+METHODS = ('Exact DP', 'Greedy', 'Multi-Start Swap')
 
 
 def trial(task):
     d, n, seed, exact_limit = task
     cfg = dict(n=n, k=1, p=.1, std=0., low=.1, high=.9, uniform=False)
     X, C, B = dataset(d, seed, cfg)
-    searches = [lambda: exact_order_search(X, 0.),
+    searches = [lambda: solve_lazy(X) if d == 12 else exact_order_search(X, 0.),
                 lambda: greedy_sink_peeling(X, 0.),
-                lambda: adjacent_swap_search(X, greedy_sink_peeling(X, 0.)[0], 0.)]
+                lambda: adjacent_swap_search(X, greedy_sink_peeling(X, 0.)[0], 0., seed=seed)]
     results = []
     best = np.nan
     for i in range(0 if d <= exact_limit else 1, 3):
@@ -81,8 +82,8 @@ def summarize(rows):
     return summary
 
 
-def run(sizes=SIZES, samples=SAMPLES, repeats=5, start=0, exact_limit=10,
-        workers=3, folder='results/experiment2'):
+def run(sizes=SIZES, samples=SAMPLES, repeats=5, start=0, exact_limit=12,
+        workers=3, folder='results/multistart/experiment2'):
     """Resume complete dataset checkpoints. Use a fresh folder after changing model settings."""
     if min(repeats, workers, *samples)<1 or min(sizes)<3 or start<0:
         raise ValueError('Use positive sample counts, workers and repeats, d >= 3 and seed >= 0.')
@@ -116,7 +117,7 @@ if __name__ == '__main__':
     parser.add_argument('--samples',nargs='+',type=int,default=SAMPLES)
     parser.add_argument('--repeats',type=int,default=5)
     parser.add_argument('--start',type=int,default=0)
-    parser.add_argument('--exact-limit',type=int,default=10)
+    parser.add_argument('--exact-limit',type=int,default=12)
     parser.add_argument('--workers',type=int,default=3)
-    parser.add_argument('--folder',default='results/experiment2')
+    parser.add_argument('--folder',default='results/multistart/experiment2')
     run(**vars(parser.parse_args()))

@@ -10,7 +10,7 @@ from orderrc_core.orderrc import exact_order_search, greedy_sink_peeling, adjace
 FIELDS = "edges shd tpr fdr B_error C_error shock_tpr shock_fpr".split()
 
 def run(seeds=range(10), probabilities=(.05,.1,.3), noise=(0.,.01), d=5, n=150, k=1,
-        omega=.09, epsilon=.1, lambda1=0., folder="results/pilot", exact=True):
+        omega=.09, epsilon=.1, lambda1=0., folder="results/multistart/pilot", exact=True):
     path = Path(folder)
     path.mkdir(exist_ok=True, parents=True)
     lam = 2*n*lambda1
@@ -27,7 +27,7 @@ def run(seeds=range(10), probabilities=(.05,.1,.3), noise=(0.,.01), d=5, n=150, 
             if exact:
                 searches["Exact DP"] = lambda: exact_order_search(X,lam)
             searches["Greedy"] = lambda: greedy_sink_peeling(X,lam)
-            searches["Greedy + Swap"] = lambda: adjacent_swap_search(X,greedy_sink_peeling(X,lam)[0],lam)
+            searches["Multi-Start Swap"] = lambda: adjacent_swap_search(X,greedy_sink_peeling(X,lam)[0],lam, seed=seed)
             scores = {}
             for name, search in searches.items():
                 order,J,W,seconds = evaluate_search(X,lam,search)
@@ -40,7 +40,7 @@ def run(seeds=range(10), probabilities=(.05,.1,.3), noise=(0.,.01), d=5, n=150, 
                     lambda1=lambda1,method=name,order=" ".join(map(str,order)),seconds=seconds,
                     loss=J/(2*n),gap=(J-scores["Exact DP"])/(2*n) if exact else np.nan,
                     recovered=int(values[1]==0),**dict(zip(FIELDS,values))))
-            assert scores["Greedy + Swap"] <= scores["Greedy"]+1e-6
+            assert scores["Multi-Start Swap"] <= scores["Greedy"]+1e-6
         print("Completed seed",seed,flush=True)
     summary=[]
     for p,std,name in product(probabilities,noise,searches):

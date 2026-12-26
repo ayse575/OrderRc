@@ -21,7 +21,7 @@ SCENARIOS = {
     'Uniform amplitudes':dict(uniform=True),
     'Unit variance':dict(scale=True),
 }
-METHODS = ['Exact DP','Greedy','Greedy + Swap']
+METHODS = ['Exact DP','Greedy','Multi-Start Swap']
 
 def trial(task):
     d,seed,label,limit=task
@@ -30,21 +30,28 @@ def trial(task):
     scale=X.std(axis=0) if c['scale'] else np.ones(d)
     scale[scale==0]=1.
     Z=X/scale
-    searches=[lambda:exact_order_search(Z,0.),lambda:greedy_sink_peeling(Z,0.),
-              lambda:adjacent_swap_search(Z,greedy_sink_peeling(Z,0.)[0],0.)]
+    use20 = d == 20 and c['std'] == 0
+    exact = use20 or (d != 20 and d <= limit)
+    def search_exact():
+        if use20:
+            from .exact20 import solve_lazy
+            return solve_lazy(Z)
+        return exact_order_search(Z,0.)
+    searches=[search_exact,lambda:greedy_sink_peeling(Z,0.),
+              lambda:adjacent_swap_search(Z,greedy_sink_peeling(Z,0.)[0],0., seed=seed)]
     rows=[]
-    for idx in range(0 if d<=limit else 1,3):
+    for idx in range(0 if exact else 1,3):
         order,J,W,t=evaluate_search(Z,0.,searches[idx])
         if idx==0: optimum=J
         if idx==1: greedy=J
         if idx==2: assert J<=greedy+1e-6
-        if d<=limit: assert J>=optimum-1e-6
+        if exact: assert J>=optimum-1e-6
         # Convert coefficients back to original units before applying the edge threshold.
         W=W*scale[None,:]/scale[:,None]
         H=np.where(abs(W)>.09,W,0.)
         values=metrics(X,H,B,C,.1)
-        rows.append(dict(d=d,seed=seed,scenario=label,method=METHODS[idx],**c, exact_limit=limit,order=' '.join(map(str,order)),seconds=t,loss=J/(2*len(X)),
-            gap=(J-optimum)/(2*len(X)) if d<=limit else '',
+        rows.append(dict(d=d,seed=seed,scenario=label,method=METHODS[idx],**c, exact_limit=20 if use20 else limit,order=' '.join(map(str,order)),seconds=t,loss=J/(2*len(X)),
+            gap=(J-optimum)/(2*len(X)) if exact else '',
             recovered=int(values[1]==0),normalized_shd=values[1]/np.count_nonzero(B),
             **dict(zip(FIELDS,values))))
     return rows
@@ -55,7 +62,7 @@ def write(file,rows):
         writer.writeheader()
         writer.writerows(rows)
 
-def run(sizes=(6,8,10,12,20),seeds=range(5),exact_limit=12,workers=5,folder='results/experiment1'):
+def run(sizes=(6,8,10,12,20),seeds=range(5),exact_limit=12,workers=5,folder='results/multistart/experiment1_exact20'):
     path=Path(folder)
     path.mkdir(exist_ok=True,parents=True)
     tasks=[(d,s,label,exact_limit) for d in sizes for label in SCENARIOS for s in seeds]
@@ -66,6 +73,9 @@ def run(sizes=(6,8,10,12,20),seeds=range(5),exact_limit=12,workers=5,folder='res
             if task[1]==seeds[-1]:
                 write(path/'runs.csv',rows)
                 print(task[0],task[2],len(rows),flush=True)
+    summarize(path,rows)
+
+def summarize(path,rows):
     summary=[]
     for d,label,name in dict.fromkeys((r['d'],r['scenario'],r['method']) for r in rows):
         group=[r for r in rows if (r['d'],r['scenario'],r['method'])==(d,label,name)]
@@ -79,5 +89,22 @@ def run(sizes=(6,8,10,12,20),seeds=range(5),exact_limit=12,workers=5,folder='res
         summary.append(row)
     write(path/'summary.csv',summary)
 
+
+def reference40():
+    """Two prespecified 40-node reference datasets, outside the five-seed sweep."""
+    path=Path('results/multistart/reference40_k100')
+    path.mkdir(exist_ok=True,parents=True)
+    rows=[]
+    for seed in (1,2):
+        rows.extend(trial((40,seed,'Reference',12)))
+    write(path/'runs.csv',rows)
+    summarize(path,rows)
+
 if __name__=='__main__':
-    run()
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--reference40',action='store_true')
+    if parser.parse_args().reference40:
+        reference40()
+    else:
+        run()
