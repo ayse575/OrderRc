@@ -1,0 +1,3 @@
+d,seed,scenario,method,n,k,p,std,low,high,uniform,scale,omega,seconds,dag_valid,dag_valid_no_diag,self_loops,shd_no_diag,evaluation_loss,recovered,edges,shd,tpr,fdr,B_error,C_error,shock_tpr,shock_fpr
+20,3,Light noise,Multi-Start Swap,150,1,0.1,0.01,0.1,0.9,False,False,0.09,209.22686819999944,1,1,0,5,1.0612591815666237,0,17,5,0.8,0.058823529411764705,0.17678000586463172,0.12703974595972675,0.7051671732522796,0.002995132909022838
+20,3,Light noise,SparseRC,150,1,0.1,0.01,0.1,0.9,False,False,0.09,2.608591499971226,1,1,0,0,1.0300338251055807,1,20,0,1.0,0.0,0.03363741790251677,0.04645767031222093,0.7082066869300911,0.0

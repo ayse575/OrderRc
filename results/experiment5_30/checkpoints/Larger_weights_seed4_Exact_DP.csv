@@ -1,0 +1,2 @@
+d,seed,scenario,method,status,seconds,max_states
+30,4,Larger weights,Exact DP,state_limit,21.883729900000617,250000

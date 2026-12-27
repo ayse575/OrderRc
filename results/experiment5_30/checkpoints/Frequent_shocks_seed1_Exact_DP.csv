@@ -1,0 +1,2 @@
+d,seed,scenario,method,status,seconds,max_states
+30,1,Frequent shocks,Exact DP,state_limit,51.2833149000071,250000

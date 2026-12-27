@@ -1,0 +1,9 @@
+method,training_seed,remove_diagonal,shd,edges,loops,tpr,fdr,dag
+Multi-Start Swap,-1,False,117,182,0,0.73,0.5989010989010989,True
+Multi-Start Swap,-1,True,117,182,0,0.73,0.5989010989010989,True
+SparseRC,0,False,169,267,89,0.99,0.6292134831460674,False
+SparseRC,0,True,80,178,0,0.99,0.4438202247191011,False
+SparseRC,1,False,172,268,89,0.98,0.6343283582089553,False
+SparseRC,1,True,83,179,0,0.98,0.45251396648044695,False
+SparseRC,2,False,170,268,90,0.99,0.6305970149253731,False
+SparseRC,2,True,80,178,0,0.99,0.4438202247191011,False

@@ -1,0 +1,591 @@
+d,scenario,seed,method,shd,tpr,fdr,edges,dag,loops,n,k,p,std,low,high,uniform,scale
+10,Reference,0,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,0,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,0,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,1,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,1,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,1,SparseRC,1,1.0,0.09090909090909091,11,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,2,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,2,Multi-Start Swap,1,0.9,0.0,9,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,2,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,3,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,3,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,3,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,4,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,4,Multi-Start Swap,1,0.9,0.0,9,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Reference,4,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,0,Exact DP,7,0.8,0.4666666666666667,15,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,0,Multi-Start Swap,7,0.8,0.4666666666666667,15,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,0,SparseRC,10,0.8,0.5294117647058824,17,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,1,Exact DP,7,0.7,0.4166666666666667,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,1,Multi-Start Swap,7,0.7,0.4166666666666667,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,1,SparseRC,3,1.0,0.23076923076923078,13,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,2,Exact DP,5,1.0,0.3333333333333333,15,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,2,Multi-Start Swap,4,0.9,0.25,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,2,SparseRC,5,1.0,0.3333333333333333,15,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,3,Exact DP,2,1.0,0.16666666666666666,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,3,Multi-Start Swap,2,1.0,0.16666666666666666,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,3,SparseRC,2,1.0,0.16666666666666666,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,4,Exact DP,2,1.0,0.16666666666666666,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,4,Multi-Start Swap,3,0.8,0.1111111111111111,9,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Fewer samples,4,SparseRC,2,1.0,0.16666666666666666,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,0,Exact DP,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,0,Multi-Start Swap,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,0,SparseRC,3,0.9,0.1,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,1,Exact DP,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,1,Multi-Start Swap,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,1,SparseRC,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,2,Exact DP,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,2,Multi-Start Swap,2,0.95,0.05,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,2,SparseRC,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,3,Exact DP,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,3,Multi-Start Swap,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,3,SparseRC,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,4,Exact DP,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,4,Multi-Start Swap,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Dense DAG,4,SparseRC,0,1.0,0.0,20,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+10,Moderate shocks,0,Exact DP,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,0,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,0,SparseRC,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,1,Exact DP,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,1,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,1,SparseRC,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,2,Exact DP,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,2,Multi-Start Swap,1,0.9,0.0,9,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,2,SparseRC,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,3,Exact DP,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,3,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,3,SparseRC,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,4,Exact DP,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,4,Multi-Start Swap,1,0.9,0.0,9,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Moderate shocks,4,SparseRC,0,1.0,0.0,10,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+10,Frequent shocks,0,Exact DP,0,1.0,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,0,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,0,SparseRC,15,1.0,0.6,25,0,10,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,1,Exact DP,0,1.0,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,1,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,1,SparseRC,13,1.0,0.5652173913043478,23,0,9,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,2,Exact DP,0,1.0,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,2,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,2,SparseRC,10,1.0,0.5,20,0,8,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,3,Exact DP,0,1.0,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,3,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,3,SparseRC,7,1.0,0.4117647058823529,17,0,6,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,4,Exact DP,0,1.0,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,4,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+10,Frequent shocks,4,SparseRC,8,1.0,0.4444444444444444,18,0,7,150,1,0.5,0.0,0.1,0.9,False,False
+10,Light noise,0,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,0,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,0,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,1,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,1,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,1,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,2,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,2,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,2,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,3,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,3,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,3,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,4,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,4,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Light noise,4,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+10,Strong noise,0,Exact DP,5,1.0,0.3333333333333333,15,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,0,Multi-Start Swap,4,1.0,0.2857142857142857,14,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,0,SparseRC,10,1.0,0.5,20,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,1,Exact DP,8,1.0,0.4444444444444444,18,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,1,Multi-Start Swap,8,1.0,0.4444444444444444,18,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,1,SparseRC,8,1.0,0.4444444444444444,18,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,2,Exact DP,3,1.0,0.23076923076923078,13,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,2,Multi-Start Swap,3,1.0,0.23076923076923078,13,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,2,SparseRC,10,1.0,0.5,20,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,3,Exact DP,1,1.0,0.09090909090909091,11,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,3,Multi-Start Swap,1,0.9,0.0,9,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,3,SparseRC,4,0.9,0.25,12,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,4,Exact DP,9,1.0,0.47368421052631576,19,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,4,Multi-Start Swap,9,1.0,0.47368421052631576,19,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Strong noise,4,SparseRC,11,1.0,0.5238095238095238,21,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+10,Larger weights,0,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,0,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,0,SparseRC,8,1.0,0.4444444444444444,18,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,1,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,1,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,1,SparseRC,12,0.6,0.6,15,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,2,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,2,Multi-Start Swap,1,0.9,0.1,10,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,2,SparseRC,8,0.9,0.4375,16,0,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,3,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,3,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,3,SparseRC,6,1.0,0.375,16,0,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,4,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,4,Multi-Start Swap,1,0.9,0.0,9,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Larger weights,4,SparseRC,5,1.0,0.3333333333333333,15,0,0,150,1,0.1,0.0,0.5,2.0,False,False
+10,Uniform amplitudes,0,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,0,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,0,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,1,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,1,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,1,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,2,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,2,Multi-Start Swap,1,0.9,0.0,9,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,2,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,3,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,3,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,3,SparseRC,1,1.0,0.09090909090909091,11,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,4,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,4,Multi-Start Swap,1,0.9,0.0,9,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Uniform amplitudes,4,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+10,Unit variance,0,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,0,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,0,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,1,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,1,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,1,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,2,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,2,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,2,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,3,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,3,Multi-Start Swap,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,3,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,4,Exact DP,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,4,Multi-Start Swap,1,0.9,0.0,9,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+10,Unit variance,4,SparseRC,0,1.0,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Reference,0,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,0,Multi-Start Swap,3,0.85,0.0,17,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,0,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,1,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,1,Multi-Start Swap,5,0.75,0.0,15,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,1,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,2,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,2,Multi-Start Swap,4,0.9,0.14285714285714285,21,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,2,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,3,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,3,Multi-Start Swap,4,0.8,0.058823529411764705,17,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,3,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,4,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,4,Multi-Start Swap,4,0.8,0.0,16,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Reference,4,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,0,Exact DP,25,1.0,0.5555555555555556,45,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,0,Multi-Start Swap,25,0.8,0.5675675675675675,37,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,0,SparseRC,30,0.95,0.6122448979591837,49,0,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,1,Exact DP,12,1.0,0.375,32,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,1,Multi-Start Swap,12,0.75,0.34782608695652173,23,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,1,SparseRC,12,1.0,0.375,32,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,2,Exact DP,29,0.95,0.5957446808510638,47,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,2,Multi-Start Swap,30,0.85,0.6136363636363636,44,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,2,SparseRC,20,0.95,0.5128205128205128,39,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,3,Exact DP,29,0.95,0.6041666666666666,48,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,3,Multi-Start Swap,14,0.8,0.4074074074074074,27,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,3,SparseRC,22,0.85,0.5526315789473685,38,0,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,4,Exact DP,53,0.95,0.7323943661971831,71,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,4,Multi-Start Swap,43,0.6,0.76,50,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Fewer samples,4,SparseRC,44,0.95,0.6935483870967742,62,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,0,Exact DP,0,1.0,0.0,40,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,0,Multi-Start Swap,11,0.825,0.175,40,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,0,SparseRC,7,0.975,0.15217391304347827,46,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,1,Exact DP,0,1.0,0.0,40,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,1,Multi-Start Swap,14,0.8,0.1794871794871795,39,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,1,SparseRC,0,1.0,0.0,40,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,2,Exact DP,0,1.0,0.0,40,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,2,Multi-Start Swap,20,0.775,0.29545454545454547,44,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,2,SparseRC,0,1.0,0.0,40,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,3,Exact DP,0,1.0,0.0,40,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,3,Multi-Start Swap,17,0.775,0.24390243902439024,41,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,3,SparseRC,0,1.0,0.0,40,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,4,Exact DP,0,1.0,0.0,40,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,4,Multi-Start Swap,16,0.85,0.24444444444444444,45,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Dense DAG,4,SparseRC,0,1.0,0.0,40,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+20,Moderate shocks,0,Exact DP,0,1.0,0.0,20,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,0,Multi-Start Swap,4,0.85,0.10526315789473684,19,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,0,SparseRC,1,1.0,0.047619047619047616,21,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,1,Exact DP,0,1.0,0.0,20,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,1,Multi-Start Swap,9,0.8,0.2727272727272727,22,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,1,SparseRC,0,1.0,0.0,20,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,2,Exact DP,0,1.0,0.0,20,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,2,Multi-Start Swap,2,0.95,0.05,20,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,2,SparseRC,0,1.0,0.0,20,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,3,Exact DP,0,1.0,0.0,20,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,3,Multi-Start Swap,4,0.8,0.0,16,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,3,SparseRC,0,1.0,0.0,20,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,4,Exact DP,0,1.0,0.0,20,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,4,Multi-Start Swap,9,0.8,0.2727272727272727,22,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Moderate shocks,4,SparseRC,1,1.0,0.047619047619047616,21,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+20,Frequent shocks,0,Exact DP,0,1.0,0.0,20,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,0,Multi-Start Swap,1,0.95,0.0,19,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,0,SparseRC,25,0.95,0.5581395348837209,43,0,15,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,1,Exact DP,0,1.0,0.0,20,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,1,Multi-Start Swap,0,1.0,0.0,20,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,1,SparseRC,27,1.0,0.574468085106383,47,0,19,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,2,Exact DP,2,1.0,0.09090909090909091,22,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,2,Multi-Start Swap,2,1.0,0.09090909090909091,22,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,2,SparseRC,34,1.0,0.6296296296296297,54,0,19,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,3,Exact DP,1,1.0,0.047619047619047616,21,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,3,Multi-Start Swap,0,1.0,0.0,20,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,3,SparseRC,26,1.0,0.5652173913043478,46,0,18,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,4,Exact DP,0,1.0,0.0,20,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,4,Multi-Start Swap,0,1.0,0.0,20,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+20,Frequent shocks,4,SparseRC,32,1.0,0.6153846153846154,52,0,15,150,1,0.5,0.0,0.1,0.9,False,False
+20,Light noise,0,Multi-Start Swap,4,0.85,0.10526315789473684,19,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+20,Light noise,0,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+20,Light noise,1,Multi-Start Swap,2,0.95,0.05,20,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+20,Light noise,1,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+20,Light noise,2,Multi-Start Swap,1,0.95,0.0,19,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+20,Light noise,2,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+20,Light noise,3,Multi-Start Swap,5,0.8,0.058823529411764705,17,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+20,Light noise,3,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+20,Light noise,4,Multi-Start Swap,4,0.85,0.10526315789473684,19,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+20,Light noise,4,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+20,Strong noise,0,Multi-Start Swap,33,0.85,0.6458333333333334,48,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+20,Strong noise,0,SparseRC,43,0.95,0.6885245901639344,61,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+20,Strong noise,1,Multi-Start Swap,37,0.9,0.6666666666666666,54,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+20,Strong noise,1,SparseRC,45,1.0,0.6923076923076923,65,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+20,Strong noise,2,Multi-Start Swap,30,0.95,0.6122448979591837,49,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+20,Strong noise,2,SparseRC,36,1.0,0.6428571428571429,56,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+20,Strong noise,3,Multi-Start Swap,32,0.8,0.6521739130434783,46,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+20,Strong noise,3,SparseRC,40,1.0,0.6666666666666666,60,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+20,Strong noise,4,Multi-Start Swap,29,0.95,0.6041666666666666,48,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+20,Strong noise,4,SparseRC,31,1.0,0.6078431372549019,51,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+20,Larger weights,0,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,0,Multi-Start Swap,12,0.7,0.391304347826087,23,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,0,SparseRC,18,1.0,0.47368421052631576,38,0,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,1,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,1,Multi-Start Swap,9,0.75,0.2857142857142857,21,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,1,SparseRC,19,0.9,0.5135135135135135,37,0,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,2,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,2,Multi-Start Swap,5,0.85,0.15,20,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,2,SparseRC,4,1.0,0.16666666666666666,24,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,3,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,3,Multi-Start Swap,6,0.8,0.15789473684210525,19,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,3,SparseRC,6,0.9,0.25,24,0,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,4,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,4,Multi-Start Swap,7,0.8,0.2,20,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Larger weights,4,SparseRC,31,0.8,0.6444444444444445,45,0,0,150,1,0.1,0.0,0.5,2.0,False,False
+20,Uniform amplitudes,0,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,0,Multi-Start Swap,3,0.85,0.0,17,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,0,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,1,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,1,Multi-Start Swap,5,0.75,0.0,15,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,1,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,2,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,2,Multi-Start Swap,4,0.9,0.1,20,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,2,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,3,Exact DP,4,1.0,0.16666666666666666,24,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,3,Multi-Start Swap,8,0.8,0.23809523809523808,21,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,3,SparseRC,1,1.0,0.047619047619047616,21,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,4,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,4,Multi-Start Swap,4,0.8,0.0,16,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Uniform amplitudes,4,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+20,Unit variance,0,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,0,Multi-Start Swap,3,0.85,0.0,17,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,0,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,1,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,1,Multi-Start Swap,6,0.8,0.1111111111111111,18,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,1,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,2,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,2,Multi-Start Swap,4,0.9,0.1,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,2,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,3,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,3,Multi-Start Swap,4,0.8,0.058823529411764705,17,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,3,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,4,Exact DP,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,4,Multi-Start Swap,4,0.8,0.0,16,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+20,Unit variance,4,SparseRC,0,1.0,0.0,20,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Reference,0,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,0,Multi-Start Swap,2,0.8333333333333334,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,0,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,1,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,1,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,1,SparseRC,1,0.9166666666666666,0.08333333333333333,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,2,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,2,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,2,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,3,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,3,Multi-Start Swap,2,0.9166666666666666,0.08333333333333333,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,3,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,4,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,4,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Reference,4,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,0,Exact DP,6,1.0,0.3333333333333333,18,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,0,Multi-Start Swap,8,0.8333333333333334,0.375,16,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,0,SparseRC,5,1.0,0.29411764705882354,17,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,1,Exact DP,6,1.0,0.3333333333333333,18,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,1,Multi-Start Swap,4,1.0,0.25,16,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,1,SparseRC,8,0.9166666666666666,0.42105263157894735,19,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,2,Exact DP,15,0.5,0.6842105263157895,19,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,2,Multi-Start Swap,19,0.3333333333333333,0.8,20,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,2,SparseRC,13,0.6666666666666666,0.5555555555555556,18,0,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,3,Exact DP,14,0.5,0.625,16,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,3,Multi-Start Swap,14,0.5,0.625,16,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,3,SparseRC,12,1.0,0.5,24,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,4,Exact DP,7,0.9166666666666666,0.35294117647058826,17,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,4,Multi-Start Swap,7,0.9166666666666666,0.35294117647058826,17,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Fewer samples,4,SparseRC,7,1.0,0.3684210526315789,19,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,0,Exact DP,0,1.0,0.0,24,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,0,Multi-Start Swap,7,0.875,0.16,25,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,0,SparseRC,0,1.0,0.0,24,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,1,Exact DP,0,1.0,0.0,24,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,1,Multi-Start Swap,0,1.0,0.0,24,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,1,SparseRC,1,0.9583333333333334,0.041666666666666664,24,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,2,Exact DP,0,1.0,0.0,24,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,2,Multi-Start Swap,1,0.9583333333333334,0.0,23,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,2,SparseRC,0,1.0,0.0,24,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,3,Exact DP,0,1.0,0.0,24,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,3,Multi-Start Swap,3,0.9166666666666666,0.043478260869565216,23,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,3,SparseRC,0,1.0,0.0,24,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,4,Exact DP,0,1.0,0.0,24,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,4,Multi-Start Swap,8,0.8333333333333334,0.23076923076923078,26,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Dense DAG,4,SparseRC,2,1.0,0.07692307692307693,26,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+12,Moderate shocks,0,Exact DP,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,0,Multi-Start Swap,2,0.9166666666666666,0.08333333333333333,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,0,SparseRC,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,1,Exact DP,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,1,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,1,SparseRC,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,2,Exact DP,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,2,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,2,SparseRC,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,3,Exact DP,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,3,Multi-Start Swap,2,0.9166666666666666,0.08333333333333333,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,3,SparseRC,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,4,Exact DP,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,4,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Moderate shocks,4,SparseRC,0,1.0,0.0,12,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+12,Frequent shocks,0,Exact DP,0,1.0,0.0,12,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,0,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,0,SparseRC,11,1.0,0.4782608695652174,23,0,10,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,1,Exact DP,0,1.0,0.0,12,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,1,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,1,SparseRC,12,1.0,0.5,24,0,11,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,2,Exact DP,0,1.0,0.0,12,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,2,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,2,SparseRC,12,1.0,0.5,24,0,10,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,3,Exact DP,0,1.0,0.0,12,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,3,Multi-Start Swap,2,0.8333333333333334,0.0,10,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,3,SparseRC,9,1.0,0.42857142857142855,21,0,6,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,4,Exact DP,0,1.0,0.0,12,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,4,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+12,Frequent shocks,4,SparseRC,16,1.0,0.5714285714285714,28,0,10,150,1,0.5,0.0,0.1,0.9,False,False
+12,Light noise,0,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,0,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,0,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,1,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,1,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,1,SparseRC,1,0.9166666666666666,0.08333333333333333,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,2,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,2,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,2,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,3,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,3,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,3,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,4,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,4,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Light noise,4,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+12,Strong noise,0,Exact DP,9,1.0,0.42857142857142855,21,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,0,Multi-Start Swap,8,0.8333333333333334,0.375,16,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,0,SparseRC,9,0.9166666666666666,0.42105263157894735,19,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,1,Exact DP,9,1.0,0.42857142857142855,21,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,1,Multi-Start Swap,10,0.9166666666666666,0.45,20,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,1,SparseRC,11,1.0,0.4782608695652174,23,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,2,Exact DP,7,1.0,0.3684210526315789,19,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,2,Multi-Start Swap,7,1.0,0.3684210526315789,19,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,2,SparseRC,15,1.0,0.5555555555555556,27,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,3,Exact DP,15,1.0,0.5555555555555556,27,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,3,Multi-Start Swap,15,0.75,0.5714285714285714,21,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,3,SparseRC,19,1.0,0.6129032258064516,31,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,4,Exact DP,9,1.0,0.42857142857142855,21,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,4,Multi-Start Swap,9,1.0,0.42857142857142855,21,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Strong noise,4,SparseRC,14,1.0,0.5384615384615384,26,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+12,Larger weights,0,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,0,Multi-Start Swap,8,0.75,0.4,15,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,0,SparseRC,6,1.0,0.3333333333333333,18,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,1,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,1,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,1,SparseRC,6,0.9166666666666666,0.35294117647058826,17,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,2,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,2,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,2,SparseRC,10,1.0,0.45454545454545453,22,0,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,3,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,3,Multi-Start Swap,3,0.8333333333333334,0.16666666666666666,12,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,3,SparseRC,5,1.0,0.29411764705882354,17,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,4,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,4,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Larger weights,4,SparseRC,15,0.9166666666666666,0.5769230769230769,26,0,0,150,1,0.1,0.0,0.5,2.0,False,False
+12,Uniform amplitudes,0,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,0,Multi-Start Swap,1,0.9166666666666666,0.0,11,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,0,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,1,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,1,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,1,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,2,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,2,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,2,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,3,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,3,Multi-Start Swap,2,0.9166666666666666,0.15384615384615385,13,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,3,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,4,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,4,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Uniform amplitudes,4,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+12,Unit variance,0,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,0,Multi-Start Swap,2,0.8333333333333334,0.0,10,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,0,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,1,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,1,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,1,SparseRC,1,0.9166666666666666,0.08333333333333333,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,2,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,2,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,2,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,3,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,3,Multi-Start Swap,2,0.9166666666666666,0.08333333333333333,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,3,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,4,Exact DP,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,4,Multi-Start Swap,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+12,Unit variance,4,SparseRC,0,1.0,0.0,12,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Reference,0,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,0,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,0,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,1,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,1,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,1,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,2,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,2,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,2,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,3,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,3,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,3,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,4,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,4,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Reference,4,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,0,Exact DP,0,1.0,0.0,8,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,0,Multi-Start Swap,0,1.0,0.0,8,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,0,SparseRC,3,1.0,0.2727272727272727,11,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,1,Exact DP,4,1.0,0.3333333333333333,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,1,Multi-Start Swap,4,1.0,0.3333333333333333,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,1,SparseRC,4,1.0,0.3333333333333333,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,2,Exact DP,5,0.875,0.4166666666666667,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,2,Multi-Start Swap,5,0.875,0.4166666666666667,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,2,SparseRC,7,1.0,0.4666666666666667,15,0,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,3,Exact DP,8,0.875,0.5333333333333333,15,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,3,Multi-Start Swap,8,0.875,0.5333333333333333,15,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,3,SparseRC,4,1.0,0.3333333333333333,12,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,4,Exact DP,1,1.0,0.1111111111111111,9,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,4,Multi-Start Swap,1,1.0,0.1111111111111111,9,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Fewer samples,4,SparseRC,1,1.0,0.1111111111111111,9,1,0,50,1,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,0,Exact DP,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,0,Multi-Start Swap,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,0,SparseRC,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,1,Exact DP,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,1,Multi-Start Swap,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,1,SparseRC,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,2,Exact DP,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,2,Multi-Start Swap,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,2,SparseRC,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,3,Exact DP,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,3,Multi-Start Swap,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,3,SparseRC,1,1.0,0.058823529411764705,17,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,4,Exact DP,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,4,Multi-Start Swap,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Dense DAG,4,SparseRC,0,1.0,0.0,16,1,0,150,2,0.1,0.0,0.1,0.9,False,False
+8,Moderate shocks,0,Exact DP,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,0,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,0,SparseRC,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,1,Exact DP,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,1,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,1,SparseRC,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,2,Exact DP,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,2,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,2,SparseRC,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,3,Exact DP,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,3,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,3,SparseRC,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,4,Exact DP,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,4,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Moderate shocks,4,SparseRC,0,1.0,0.0,8,1,0,150,1,0.3,0.0,0.1,0.9,False,False
+8,Frequent shocks,0,Exact DP,0,1.0,0.0,8,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,0,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,0,SparseRC,8,1.0,0.5,16,0,8,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,1,Exact DP,0,1.0,0.0,8,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,1,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,1,SparseRC,7,1.0,0.4666666666666667,15,0,5,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,2,Exact DP,0,1.0,0.0,8,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,2,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,2,SparseRC,9,1.0,0.5294117647058824,17,0,8,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,3,Exact DP,0,1.0,0.0,8,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,3,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,3,SparseRC,6,1.0,0.42857142857142855,14,0,6,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,4,Exact DP,0,1.0,0.0,8,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,4,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.5,0.0,0.1,0.9,False,False
+8,Frequent shocks,4,SparseRC,8,1.0,0.5,16,0,8,150,1,0.5,0.0,0.1,0.9,False,False
+8,Light noise,0,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,0,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,0,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,1,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,1,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,1,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,2,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,2,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,2,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,3,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,3,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,3,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,4,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,4,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Light noise,4,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.01,0.1,0.9,False,False
+8,Strong noise,0,Exact DP,4,0.875,0.3,10,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,0,Multi-Start Swap,4,0.875,0.3,10,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,0,SparseRC,5,0.875,0.36363636363636365,11,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,1,Exact DP,5,1.0,0.38461538461538464,13,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,1,Multi-Start Swap,5,1.0,0.38461538461538464,13,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,1,SparseRC,3,1.0,0.2727272727272727,11,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,2,Exact DP,4,1.0,0.3333333333333333,12,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,2,Multi-Start Swap,5,1.0,0.38461538461538464,13,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,2,SparseRC,5,1.0,0.38461538461538464,13,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,3,Exact DP,4,1.0,0.3333333333333333,12,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,3,Multi-Start Swap,4,1.0,0.3333333333333333,12,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,3,SparseRC,5,1.0,0.38461538461538464,13,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,4,Exact DP,3,1.0,0.2727272727272727,11,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,4,Multi-Start Swap,3,1.0,0.2727272727272727,11,1,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Strong noise,4,SparseRC,8,1.0,0.5,16,0,0,150,1,0.1,0.1,0.1,0.9,False,False
+8,Larger weights,0,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,0,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,0,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,1,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,1,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,1,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,2,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,2,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,2,SparseRC,6,0.875,0.46153846153846156,13,0,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,3,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,3,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,3,SparseRC,2,1.0,0.2,10,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,4,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,4,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Larger weights,4,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.5,2.0,False,False
+8,Uniform amplitudes,0,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,0,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,0,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,1,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,1,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,1,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,2,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,2,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,2,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,3,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,3,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,3,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,4,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,4,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Uniform amplitudes,4,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,True,False
+8,Unit variance,0,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,0,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,0,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,1,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,1,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,1,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,2,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,2,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,2,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,3,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,3,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,3,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,4,Exact DP,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,4,Multi-Start Swap,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True
+8,Unit variance,4,SparseRC,0,1.0,0.0,8,1,0,150,1,0.1,0.0,0.1,0.9,False,True

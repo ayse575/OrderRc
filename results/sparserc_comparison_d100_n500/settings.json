@@ -1,0 +1,15 @@
+{
+  "torch": "2.16.0+cpu",
+  "solver_sha256": "1a6509a684a5de8a78f412a61fbe4913589ebe39834ea935be9c82da4d02a820",
+  "data_seed": 0,
+  "d": 100,
+  "n": 500,
+  "p": 0.1,
+  "std": 0,
+  "omega": 0.09,
+  "lambda1": 0,
+  "lambda2": 1,
+  "epochs": 5000,
+  "device": "cpu",
+  "threads": 2
+}
