@@ -1,0 +1,2 @@
+d,n,p,seed,valid_order,violations,tied_edges,ovr,order_seconds,edges,shd,tpr,fdr,recovered,seconds,objective,order
+20,150,0.05,1,1,0,0,0.0,6.619992200285196e-05,29,9,1.0,0.3103448275862069,0,0.16225199995096773,99.21614351899284,1 6 4 3 5 12 15 11 7 17 14 10 0 9 16 18 2 8 13 19

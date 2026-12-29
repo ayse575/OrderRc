@@ -1,0 +1,2 @@
+d,n,p,seed,std,tau,omega,original_valid_order,original_ovr,valid_order,ovr,shd,tpr,fdr,edges,recovered,fit_seconds,order
+20,150,0.05,0,0.01,0.04242640687119286,0.09,0,0.45,0,0.05,10,0.95,0.32142857142857145,28,0,0.46627700002864003,5 2 6 8 11 13 4 10 18 19 0 7 14 9 12 15 3 17 1 16

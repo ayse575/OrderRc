@@ -1,0 +1,2 @@
+d,n,p,seed,shd,recovered,tpr,fdr,dag_valid,self_loops,edges,seconds
+200,300,0.1,2,342,0,0.995,0.6314814814814815,0,0,540,105.2517922000261
