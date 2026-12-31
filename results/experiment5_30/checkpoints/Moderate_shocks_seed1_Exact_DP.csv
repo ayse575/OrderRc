@@ -1,2 +1,0 @@
-d,seed,scenario,method,status,n,k,p,std,low,high,uniform,scale,omega,seconds,objective,loss,states,local_calls,order,edges,shd,tpr,fdr,B_error,C_error,shock_tpr,shock_fpr,recovered,dag_valid,dag_valid_no_diag,self_loops,shd_no_diag,evaluation_loss
-30,1,Moderate shocks,Exact DP,success,500,1,0.3,0.0,0.1,0.9,False,False,0.09,4.191735700005665,3591.4629518856827,3.5914629518856827,37,55,1 2 8 11 3 12 10 13 0 15 16 17 18 7 4 14 20 5 9 21 22 23 24 27 28 6 25 19 26 29,30,0,1.0,0.0,2.33950696213765e-15,1.2825481192143869e-15,0.6839571022105494,0.0,1,1,1,0,0,3.5914629518856844

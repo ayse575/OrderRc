@@ -1,4 +1,0 @@
-d,seed,scenario,method,n,k,p,std,low,high,uniform,scale,omega,seconds,dag_valid,dag_valid_no_diag,self_loops,shd_no_diag,evaluation_loss,recovered,edges,shd,tpr,fdr,B_error,C_error,shock_tpr,shock_fpr
-12,2,Unit variance,Exact DP,150,1,0.1,0.0,0.1,0.9,False,True,0.09,125.85998399998061,1,1,0,0,0.44579126347017434,1,12,0,1.0,0.0,1.297837874476165e-16,8.049672681282383e-17,0.7567567567567568,0.0
-12,2,Unit variance,Multi-Start Swap,150,1,0.1,0.0,0.1,0.9,False,True,0.09,14.362213999964297,1,1,0,0,0.44579126347017434,1,12,0,1.0,0.0,1.297837874476165e-16,8.709918545698892e-17,0.7567567567567568,0.0
-12,2,Unit variance,SparseRC,150,1,0.1,0.0,0.1,0.9,False,True,0.09,2.413224900024943,1,1,0,0,0.4558396425519762,1,12,0,1.0,0.0,0.04471776145515154,0.02402368729894752,0.7567567567567568,0.0

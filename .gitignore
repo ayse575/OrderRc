@@ -1,0 +1,2 @@
+# Keep resumable experiment checkpoints local.
+/results/**/checkpoints/

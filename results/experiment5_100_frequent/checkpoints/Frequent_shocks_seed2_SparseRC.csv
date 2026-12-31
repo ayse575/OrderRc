@@ -1,2 +1,0 @@
-d,seed,scenario,method,n,k,p,std,low,high,uniform,scale,starts,omega,seconds,objective,loss,true_loss,evaluation_loss,dag_valid,dag_valid_no_diag,self_loops,shd_no_diag,recovered,normalized_shd,order,edges,shd,tpr,fdr,B_error,C_error,shock_tpr,shock_fpr
-100,2,Frequent shocks,SparseRC,300,1,0.5,0.0,0.1,0.9,False,False,0,0.09,28.01865350001026,9568.130315351129,15.946883858918548,19.894262661336768,20.605024971557885,0,0,70,818,0,8.88,,984,888,0.98,0.9004065040650406,0.6636198743464011,0.38104410201056127,0.6480345222844043,0.09585338519348671
